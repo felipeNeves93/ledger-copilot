@@ -1,2 +1,22 @@
+# Normalize text to LF in the repo and on checkout. Flyway validates migration
+# checksums, so a CRLF checkout of a .sql file would fail validation.
+* text=auto eol=lf
+
+# Scripts that must keep their platform line endings.
 /mvnw text eol=lf
+*.sh text eol=lf
 *.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binaries: no normalization, no textual diff.
+*.jar binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.p12 binary
+*.jks binary
